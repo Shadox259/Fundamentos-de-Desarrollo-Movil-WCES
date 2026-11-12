@@ -52,6 +52,9 @@ class OrderModel {
   final String? notes;
   final DateTime createdAt;
   final List<OrderItemModel> items;
+  
+  // --- NUEVO CAMPO ---
+  final double? rating; 
 
   const OrderModel({
     required this.id,
@@ -67,6 +70,8 @@ class OrderModel {
     this.notes,
     required this.createdAt,
     this.items = const [],
+    // --- NUEVO CAMPO EN EL CONSTRUCTOR ---
+    this.rating, 
   });
 
   String get statusDisplay {
@@ -106,6 +111,8 @@ class OrderModel {
               ?.map((e) => OrderItemModel.fromMap(Map<String, dynamic>.from(e)))
               .toList() ??
           const [],
+      // --- NUEVO CAMPO LEÍDO DESDE SUPABASE ---
+      rating: m['rating'] != null ? (m['rating'] as num).toDouble() : null,
     );
   }
 }

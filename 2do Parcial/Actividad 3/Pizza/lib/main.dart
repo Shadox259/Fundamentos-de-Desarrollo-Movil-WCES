@@ -9,6 +9,8 @@ import 'screens/seller/seller_home.dart';
 import 'screens/common/not_found_screen.dart';
 import 'supabase_config.dart';
 
+final ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.system);
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SupabaseConfig.init();
@@ -20,29 +22,46 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Pizzería',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
-        useMaterial3: true,
-      ),
-      initialRoute: '/',
-      onGenerateRoute: (settings) {
-        switch (settings.name) {
-          case '/':
-            return _r(const SplashScreen(), settings);
-          case '/login':
-            return _r(const LoginScreen(), settings);
-          case '/registro':
-            return _r(const RegisterScreen(), settings);
-          case '/comprador':
-            return _r(const BuyerHome(), settings);
-          case '/vendedor':
-            return _r(const SellerHome(), settings);
-          default:
-            return _r(const NotFoundScreen(), settings);
-        }
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeNotifier,
+      builder: (_, currentMode, __) {
+        return MaterialApp(
+          title: 'Pizzería',
+          debugShowCheckedModeBanner: false,
+          
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
+            useMaterial3: true,
+          ),
+          
+          darkTheme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: Colors.deepOrange,
+              brightness: Brightness.dark,
+            ),
+            useMaterial3: true,
+          ),
+          
+          themeMode: currentMode, 
+          
+          initialRoute: '/',
+          onGenerateRoute: (settings) {
+            switch (settings.name) {
+              case '/':
+                return _r(const SplashScreen(), settings);
+              case '/login':
+                return _r(const LoginScreen(), settings);
+              case '/registro':
+                return _r(const RegisterScreen(), settings);
+              case '/comprador':
+                return _r(const BuyerHome(), settings);
+              case '/vendedor':
+                return _r(const SellerHome(), settings);
+              default:
+                return _r(const NotFoundScreen(), settings);
+            }
+          },
+        );
       },
     );
   }
